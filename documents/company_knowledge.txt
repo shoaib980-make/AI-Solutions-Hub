@@ -1,0 +1,44 @@
+COMPANY: AI Solutions Hub
+
+ABOUT US:
+AI Solutions Hub is an enterprise AI automation company delivering production-ready conversational intelligence, autonomous customer support, inbound sales qualification, and seamless CRM integrations. We empower modern businesses to reduce customer wait times to zero, eliminate repetitive operational overhead, and capture high-value sales leads 24/7.
+
+PRODUCT: AI Voice Agent
+Description: An intelligent conversational voice assistant that answers inbound and outbound business telephone calls 24/7, qualifies customer inquiries, and schedules appointments or live demos.
+Key Capabilities: Autonomous 24/7 call answering, natural conversational turn-taking, multi-language support, caller identity verification, intelligent intent detection, and direct calendar demo booking.
+CRM & Integrations: Out-of-the-box bi-directional integration with Monday.com, HubSpot, Salesforce, Google Calendar, and custom REST API webhooks via n8n.
+Pricing & Plans:
+- Starter: $200 per month (includes up to 500 call minutes per month, standard voice synthesis, CRM sync).
+- Growth: $450 per month (includes up to 2,000 call minutes per month, custom voice cloning, priority escalation routing).
+- Enterprise: Custom pricing based on call volume, dedicated phone numbers, bespoke telephony trunking, and tailored SLA.
+
+PRODUCT: AI Chatbot
+Description: A high-precision conversational chatbot deployed on websites, web apps, WhatsApp, and messaging platforms to answer customer questions directly from verified company knowledge.
+Key Capabilities: RAG-powered answers using company documents, zero-hallucination guardrails, lead capture and qualification, support ticket triage, and seamless human agent handoff.
+CRM & Integrations: Integrates with Monday.com, Zendesk, Intercom, Slack, Supabase, and n8n workflows.
+Pricing & Plans:
+- Starter: $100 per month (includes up to 1,500 active customer conversations per month, standard RAG retrieval).
+- Professional: $250 per month (includes up to 5,000 conversations, multi-lingual support, custom CSS widget branding).
+- Enterprise: Custom pricing for unlimited conversations, dedicated vector partitions, and on-premise document indexing.
+
+SOLUTION: Customer Support Automation & Triage
+Description: An autonomous end-to-end support pipeline that categorizes incoming support tickets, assesses technical severity, resolves routine questions using RAG knowledge, and escalates critical production outages to on-call human engineers.
+Urgent Support Escalation Policy: Critical production outages, complete service shutdowns, security alerts, and system-wide downtime trigger high-priority alerts across Monday.com and emergency Gmail notifications to engineering. Normal technical inquiries receive automated troubleshooting guidance and standard ticket acknowledgment.
+
+SALES PROCESS & DEMO SCHEDULING:
+Inbound sales inquiries and demo requests are automatically classified and registered into our Monday.com Sales Pipeline board.
+Our sales engineering team reviews qualified requirements and provides live demonstrations tailored to the customer's tech stack.
+Live Demo Scheduling Policy: When automated calendar integrations are connected, prospects can choose real-time time slots; otherwise, requests are captured as priority demo requests and confirmed by a sales engineer within 24 business hours.
+
+IMPLEMENTATION & ONBOARDING:
+Deployment typically takes between 2 to 5 business days for standard integrations.
+Every new customer receives an assigned technical account manager, document indexing support, and sandbox testing prior to production launch.
+
+SECURITY, COMPLIANCE & PRIVACY:
+All customer data in transit is encrypted using TLS 1.3, and data at rest is secured with AES-256 encryption.
+We maintain strict data privacy guardrails: customer business knowledge is stored in dedicated, isolated vector database namespaces and is never used to train public foundational AI models.
+We are GDPR compliant and support custom Data Processing Agreements (DPA) for enterprise contracts.
+
+SUPPORT CHANNELS & SERVICE LEVEL AGREEMENT (SLA):
+- Standard Support: Monday through Friday, 9:00 AM to 6:00 PM EST via email and support portal (response time under 4 hours).
+- Critical Enterprise Support: 24/7/365 coverage for severity-1 production outages with guaranteed initial response time within 15 minutes.

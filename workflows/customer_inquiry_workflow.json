@@ -1,0 +1,768 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "customer-inquiry",
+        "responseMode": "=onReceived",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -320,
+        0
+      ],
+      "id": "0081591d-30a1-4a33-90e9-ca1e751f3418",
+      "name": "Webhook",
+      "webhookId": "d9218536-c96f-422b-b9f1-e01b9444ddcc"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "4b230211-d171-42b1-a3d7-0592d7191d9f",
+              "leftValue": "={{ String($json.body.inquiry_type ?? '').trim().toLowerCase() }}",
+              "rightValue": "sales",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -144,
+        0
+      ],
+      "id": "d3ca0373-5e2c-4558-b2b7-291892fea797",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "createItem",
+        "boardId": {
+          "__rl": true,
+          "value": "5032677936",
+          "mode": "list",
+          "cachedResultName": "AI Sales CRM (Main workspace)",
+          "cachedResultUrl": "https://asgharshoaib960s-team.monday.com/boards/5032677936"
+        },
+        "name": "={{ $json.body.customer_name }} - {{ $json.body.product }}",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_mm9fagd1": "={{ $json.body.email }}",
+            "long_text_mm9fdjgk": "=\t{{ $json.body.product }}",
+            "text_mm9f45xn": "={{ $json.body.message }}",
+            "text_mm9fxx0p": "={{ $json.body.priority }}",
+            "text_mm9fvcb5": "=\t{{ $json.body.status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email_mm9fagd1",
+              "displayName": "Email (email, then optional display text)",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            },
+            {
+              "id": "long_text_mm9fdjgk",
+              "displayName": "Product",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            },
+            {
+              "id": "text_mm9f45xn",
+              "displayName": "Inquiry",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            },
+            {
+              "id": "text_mm9fxx0p",
+              "displayName": "Priority",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            },
+            {
+              "id": "text_mm9fvcb5",
+              "displayName": "Lead Status",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "createOptions": {}
+      },
+      "type": "n8n-nodes-base.mondayCom",
+      "typeVersion": 2,
+      "position": [
+        112,
+        -240
+      ],
+      "id": "7b21a961-1b2f-496c-953c-18db6618a6c3",
+      "name": "Create an item",
+      "credentials": {
+        "mondayComApi": {
+          "id": "pde8VSs7LegLKYAR",
+          "name": "Monday.com account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "createItem",
+        "boardId": {
+          "__rl": true,
+          "value": "5032679152",
+          "mode": "list",
+          "cachedResultName": "AI Customer Support Tickets (Main workspace)",
+          "cachedResultUrl": "https://asgharshoaib960s-team.monday.com/boards/5032679152"
+        },
+        "name": "={{ $json.body.customer_name }} - Support Ticket",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_mm9fwtfs": "=\t{{ $json.body.email }}",
+            "long_text_mm9fsaad": "={{ $json.body.message }}",
+            "text_mm9f1d8q": "={{ $json.body.priority }}",
+            "text_mm9f5860": "=\t{{ $json.body.status }}",
+            "text_mm9fmv1v": "={{ $json.body.customer_name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email_mm9fwtfs",
+              "displayName": "Email (email, then optional display text)",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            },
+            {
+              "id": "long_text_mm9fsaad",
+              "displayName": "Issue",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            },
+            {
+              "id": "text_mm9f1d8q",
+              "displayName": "Priority",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            },
+            {
+              "id": "text_mm9f5860",
+              "displayName": "Ticket Status",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            },
+            {
+              "id": "text_mm9fmv1v",
+              "displayName": "Customer",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "createOptions": {}
+      },
+      "type": "n8n-nodes-base.mondayCom",
+      "typeVersion": 2,
+      "position": [
+        80,
+        240
+      ],
+      "id": "75f355dc-727d-4b6d-ab23-dbc64e3e6799",
+      "name": "Create an item1",
+      "credentials": {
+        "mondayComApi": {
+          "id": "pde8VSs7LegLKYAR",
+          "name": "Monday.com account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  {\n    \"question\": $(\"Webhook\").item.json.body.message\n  }\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        304,
+        -240
+      ],
+      "id": "f9b82b24-87da-4174-8196-013b2cc9261e",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  {\n    \"question\": $(\"Webhook\").item.json.body.message\n  }\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        256,
+        240
+      ],
+      "id": "7a8b3714-7619-4893-a332-f72159beb460",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "updateItem",
+        "boardId": {
+          "__rl": true,
+          "value": "5032677936",
+          "mode": "list",
+          "cachedResultName": "AI Sales CRM (Main workspace)",
+          "cachedResultUrl": "https://asgharshoaib960s-team.monday.com/boards/5032677936"
+        },
+        "itemId": {
+          "__rl": true,
+          "value": "={{ $(\"Create an item\").item.json.id }}",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "long_text_mm9fgkse": "={{ $json.answer }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "Lead Name",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "email_mm9fagd1",
+              "displayName": "Email (email, then optional display text)",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "long_text_mm9fdjgk",
+              "displayName": "Product",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "text_mm9f45xn",
+              "displayName": "Inquiry",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "text_mm9fxx0p",
+              "displayName": "Priority",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "text_mm9fvcb5",
+              "displayName": "Lead Status",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "long_text_mm9fgkse",
+              "displayName": "AI Response",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "createOptions": {}
+      },
+      "type": "n8n-nodes-base.mondayCom",
+      "typeVersion": 2,
+      "position": [
+        768,
+        -400
+      ],
+      "id": "b27c95ce-084a-4a01-8928-77a02798c4eb",
+      "name": "Update an item",
+      "credentials": {
+        "mondayComApi": {
+          "id": "pde8VSs7LegLKYAR",
+          "name": "Monday.com account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "updateItem",
+        "boardId": {
+          "__rl": true,
+          "value": "5032679152",
+          "mode": "list",
+          "cachedResultName": "AI Customer Support Tickets (Main workspace)",
+          "cachedResultUrl": "https://asgharshoaib960s-team.monday.com/boards/5032679152"
+        },
+        "itemId": {
+          "__rl": true,
+          "value": "={{ $(\"Create an item1\").item.json.id }}",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "long_text_mm9fsjy7": "={{ $json.answer }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "Ticket Name",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "email_mm9fwtfs",
+              "displayName": "Email (email, then optional display text)",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "long_text_mm9fsaad",
+              "displayName": "Issue",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "text_mm9f1d8q",
+              "displayName": "Priority",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "text_mm9f5860",
+              "displayName": "Ticket Status",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "text_mm9fmv1v",
+              "displayName": "Customer",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": true
+            },
+            {
+              "id": "long_text_mm9fsjy7",
+              "displayName": "AI Response",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": false,
+              "display": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "createOptions": {}
+      },
+      "type": "n8n-nodes-base.mondayCom",
+      "typeVersion": 2,
+      "position": [
+        672,
+        320
+      ],
+      "id": "a78c8e25-cb1f-4d64-b42a-6d5f69407923",
+      "name": "Update an item1",
+      "credentials": {
+        "mondayComApi": {
+          "id": "pde8VSs7LegLKYAR",
+          "name": "Monday.com account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $(\"Webhook\").item.json.body.email }}",
+        "subject": "Thank you for your interest in AI Solutions Hub!",
+        "message": "={{\n  `\n  <div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: auto; color: #333;\">\n    <h2 style=\"color: #2563eb;\">Thank you for contacting AI Solutions Hub!</h2>\n\n    <p>Hello ${$(\"Webhook\").item.json.body.customer_name},</p>\n\n    <p>Thank you for your interest in our solutions.</p>\n\n    <p>${$node[\"HTTP Request\"].json.answer}</p>\n\n    <p>If you would like to discuss your requirements or schedule a demo, simply reply to this email.</p>\n\n    <p>Best regards,<br>\n    <strong>AI Solutions Hub Team</strong></p>\n  </div>\n  `\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        -400
+      ],
+      "id": "f5b98ac2-03b4-4882-9696-923df60cc87b",
+      "name": "Send a message",
+      "webhookId": "1b2703d9-2114-486a-81f6-2f50c6d3341d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "3qfZK7DM6ahVyVcF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $(\"Webhook\").item.json.body.email }}",
+        "subject": "We've received your support request - AI Solutions Hub",
+        "message": "={{\n  `\n  <div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: auto; color: #333; line-height: 1.6;\">\n\n    <h2 style=\"color: #2563eb;\">We've received your support request!</h2>\n\n    <p>Hello ${$(\"Webhook\").item.json.body.customer_name},</p>\n\n    <p>Thank you for contacting AI Solutions Hub. We understand that you're experiencing an issue, and we're here to help.</p>\n\n    <h3>Your Support Request</h3>\n\n    <p><strong>Issue:</strong> ${$(\"Webhook\").item.json.body.message}</p>\n\n    <h3>Our Initial Response</h3>\n\n    <p>${$(\"HTTP Request1\").item.json.answer}</p>\n\n    <p>Our team may need additional information to investigate the issue. You can reply directly to this email with further details.</p>\n\n    <p>Thank you for your patience.</p>\n\n    <p>Best regards,<br>\n    <strong>AI Solutions Hub Support Team</strong></p>\n\n  </div>\n  `\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        864,
+        320
+      ],
+      "id": "fce37fed-3af8-41f0-82de-815937259654",
+      "name": "Send a message1",
+      "webhookId": "9e053a36-1f94-48b7-89eb-8c0ee44fcc5f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "3qfZK7DM6ahVyVcF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "53989abe-a34a-4bd9-b0a5-6a24f72c2a4c",
+              "leftValue": "={{ $(\"Webhook\").item.json.body.requires_human }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        464,
+        240
+      ],
+      "id": "7d265cc7-931f-45ae-903f-f2e8af88731c",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $(\"Webhook\").item.json.body.email }}",
+        "subject": "URGENT: Customer Support Escalation - AI Solutions Hub",
+        "message": "={{\n  `\n  <div style=\"font-family: Arial, sans-serif; max-width: 600px; color: #333;\">\n    <h2 style=\"color: #dc2626;\">Customer Support Escalation</h2>\n\n    <p>A customer inquiry requires human assistance.</p>\n\n    <p><strong>Customer:</strong> ${$(\"Webhook\").item.json.body.customer_name}</p>\n    <p><strong>Email:</strong> ${$(\"Webhook\").item.json.body.email}</p>\n    <p><strong>Issue:</strong> ${$(\"Webhook\").item.json.body.message}</p>\n    <p><strong>Priority:</strong> ${$(\"Webhook\").item.json.body.priority}</p>\n\n    <p>Please review this support request and follow up with the customer.</p>\n\n    <p>AI Solutions Hub Automation System</p>\n  </div>\n  `\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        96
+      ],
+      "id": "8511ab2b-75cd-442e-80d8-289c946fb642",
+      "name": "Send a message2",
+      "webhookId": "9678cca1-3b83-462b-bd16-689e2bb4b0c4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "3qfZK7DM6ahVyVcF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9b9ee357-e819-48f4-9d60-60dba45883a2",
+              "leftValue": "={{ $(\"Webhook\").item.json.body.customer_intent }}",
+              "rightValue": "wants_product_demo",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        528,
+        -240
+      ],
+      "id": "973e6b9f-3dc3-45c7-a5d0-99ac9a6a69cb",
+      "name": "If2"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create an item",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create an item1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an item": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an item1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update an item": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update an item1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update an item1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Update an item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c543036bf9c74cbb52c2c51bd3a26ada5f6f2cc4c152b52d6f3d8c95b2b48263"
+  }
+}

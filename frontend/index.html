@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Solutions Hub - Intelligent AI Sales & Customer Support Automation</title>
+  
+  <!-- Modern Clean Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Design System & Styles -->
+  <link rel="stylesheet" href="/static/css/style.css">
+  <!-- Fallback local relative path support if opened directly as file -->
+  <script>
+    if (window.location.protocol === 'file:') {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'css/style.css';
+      document.head.appendChild(link);
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       1. Site Header & Navigation
+       ========================================================================== -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon">
+          <span>AI</span>
+        </div>
+        <span>AI Solutions Hub</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#solutions" class="nav-link">AI Solutions</a></li>
+          <li><a href="#demo" class="nav-link">Live Demo</a></li>
+          <li><a href="#rag" class="nav-link">RAG Knowledge</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#contact" class="nav-link">Book a Demo</a></li>
+          <li><a href="/dashboard" class="nav-link">Analytics</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="backend-status-badge" class="badge badge-neutral">
+          <span class="status-dot"></span> Checking API...
+        </span>
+        <a href="#demo" class="btn btn-primary btn-sm">Try Live Demo</a>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         2. Hero Section
+         ========================================================================== -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge-wrapper">
+            <span class="badge badge-primary">
+              <span class="status-dot status-dot-active"></span>
+              Live Autonomous Automation Platform
+            </span>
+          </div>
+
+          <h1 class="hero-heading">
+            Intelligent AI Solutions That <span class="text-highlight">Transform Your Business</span>
+          </h1>
+
+          <p class="hero-subheading">
+            Seamlessly automate inbound sales qualification, customer support triage, and CRM synchronization. Powered by OpenRouter AI classification, Supabase pgvector RAG, and n8n workflow orchestration.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#demo" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Try Live Demo
+            </a>
+            <a href="#solutions" class="btn btn-secondary btn-lg">Explore Our Solutions</a>
+          </div>
+
+          <!-- Real Architectural Highlights -->
+          <div class="hero-stats-row">
+            <div class="hero-stat-card">
+              <div class="hero-stat-title">Sub-Second</div>
+              <div class="hero-stat-desc">AI classification & intent detection</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-title">100% RAG Grounded</div>
+              <div class="hero-stat-desc">Company knowledge retrieval via pgvector</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-title">End-to-End</div>
+              <div class="hero-stat-desc">FastAPI → Supabase → n8n → Monday → Gmail</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. AI Solutions Section
+         ========================================================================== -->
+    <section class="section" id="solutions">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">
+            <span class="badge badge-primary">Enterprise Solutions</span>
+          </div>
+          <h2 class="section-title">Engineered For Modern Business Operations</h2>
+          <p class="section-description">
+            Scalable, production-ready AI agents and workflows built to eliminate repetitive operations and capture every revenue opportunity.
+          </p>
+        </div>
+
+        <div class="solutions-grid">
+          <!-- Solution 1: AI Voice Agents -->
+          <div class="solution-card">
+            <div class="solution-icon-wrapper">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+              </svg>
+            </div>
+            <h3 class="solution-card-title">AI Voice Agents</h3>
+            <p class="solution-card-desc">
+              Intelligent conversational voice assistants that answer customer telephone calls 24/7, qualify inquiries, and book calendar appointments or live demos.
+            </p>
+            <ul class="solution-specs">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                24/7 autonomous phone call handling
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Natural voice conversation flow
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Real-time appointment & demo booking
+              </li>
+            </ul>
+            <div class="solution-pricing">
+              Starting from <strong>$200</strong> / month
+            </div>
+            <a href="#demo" class="btn btn-secondary btn-sm" onclick="prefillSolutionPrompt('voice')">Test In Live Demo</a>
+          </div>
+
+          <!-- Solution 2: AI Chatbots -->
+          <div class="solution-card">
+            <div class="solution-icon-wrapper">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="solution-card-title">AI Chatbots</h3>
+            <p class="solution-card-desc">
+              High-accuracy conversational chatbots deployed on websites and messaging channels to answer inquiries directly from verified company knowledge.
+            </p>
+            <ul class="solution-specs">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                RAG-powered answers from company documents
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Zero-hallucination guardrails
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Lead capture & qualification
+              </li>
+            </ul>
+            <div class="solution-pricing">
+              Starting from <strong>$100</strong> / month
+            </div>
+            <a href="#demo" class="btn btn-secondary btn-sm" onclick="prefillSolutionPrompt('chatbot')">Test In Live Demo</a>
+          </div>
+
+          <!-- Solution 3: AI Customer Support Automation -->
+          <div class="solution-card">
+            <div class="solution-icon-wrapper">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3 class="solution-card-title">Customer Support Automation</h3>
+            <p class="solution-card-desc">
+              Multi-tiered triage engine that analyzes issue severity, resolves standard queries instantly, and automatically flags critical issues for human engineering response.
+            </p>
+            <ul class="solution-specs">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Automated sentiment & severity triage
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Priority classification (High / Medium / Low)
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Urgent human escalation alerts
+              </li>
+            </ul>
+            <div class="solution-pricing">
+              Starting from <strong>Custom Tier</strong>
+            </div>
+            <a href="#demo" class="btn btn-secondary btn-sm" onclick="prefillSolutionPrompt('support')">Test In Live Demo</a>
+          </div>
+
+          <!-- Solution 4: AI Sales Automation -->
+          <div class="solution-card">
+            <div class="solution-icon-wrapper">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <h3 class="solution-card-title">AI Sales Automation</h3>
+            <p class="solution-card-desc">
+              Converts raw inbound traffic into structured opportunities. Discovers buyer intent, extracts product interest, and syncs qualified leads directly to Monday.com.
+            </p>
+            <ul class="solution-specs">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Instant customer intent classification
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Automatic CRM lead & opportunity creation
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Personalized follow-up dispatch
+              </li>
+            </ul>
+            <div class="solution-pricing">
+              Starting from <strong>Custom Tier</strong>
+            </div>
+            <a href="#demo" class="btn btn-secondary btn-sm" onclick="prefillSolutionPrompt('sales')">Test In Live Demo</a>
+          </div>
+
+          <!-- Solution 5: Business Process Automation -->
+          <div class="solution-card">
+            <div class="solution-icon-wrapper">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="solution-card-title">Business Process Automation</h3>
+            <p class="solution-card-desc">
+              Robust n8n event-driven pipelines orchestrating actions across your entire software ecosystem, including databases, internal email alerts, and project boards.
+            </p>
+            <ul class="solution-specs">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Event-driven n8n webhook pipelines
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Monday.com item & ticket automation
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Automated Gmail notifications & logs
+              </li>
+            </ul>
+            <div class="solution-pricing">
+              Starting from <strong>Custom Tier</strong>
+            </div>
+            <a href="#how-it-works" class="btn btn-secondary btn-sm">View Architecture</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. Live Interactive Demo Section (The Centerpiece)
+         ========================================================================== -->
+    <section class="section demo-section" id="demo">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">
+            <span class="badge badge-primary">Interactive Experience</span>
+          </div>
+          <h2 class="section-title">Live AI Automation Demonstration</h2>
+          <p class="section-description">
+            Submit a real inquiry below. Watch our actual FastAPI backend classify customer intent, persist to Supabase, and dispatch live webhooks to n8n, Monday.com, and Gmail in real time.
+          </p>
+        </div>
+
+        <div class="demo-layout">
+          <!-- Left Column: Form & Sample Prompts -->
+          <div class="demo-card">
+            <div class="demo-card-header">
+              <h3 class="demo-card-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                Submit Customer Inquiry
+              </h3>
+              <p class="demo-card-subtitle">Wired directly to <code>POST /inquiry</code> with zero simulated data.</p>
+            </div>
+
+            <!-- Example Prompt Buttons -->
+            <div class="example-prompts-container">
+              <div class="example-prompts-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                Quick-Load Test Scenarios
+              </div>
+              <div class="example-prompts-list">
+                <button type="button" class="example-prompt-btn" id="btn-prompt-sales">
+                  <span>"I am interested in purchasing your AI Voice Agent. Can I book a demo?"</span>
+                  <span class="example-prompt-tag tag-sales">Sales Demo</span>
+                </button>
+                <button type="button" class="example-prompt-btn" id="btn-prompt-support">
+                  <span>"My AI chatbot is not responding. I need technical support."</span>
+                  <span class="example-prompt-tag tag-support">Tech Support</span>
+                </button>
+                <button type="button" class="example-prompt-btn" id="btn-prompt-urgent">
+                  <span>"URGENT: Production voice agent is completely down! Emergency escalation!"</span>
+                  <span class="example-prompt-tag" style="background:#fef2f2; color:#b91c1c;">Urgent Escalation</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inquiry Form -->
+            <form id="demo-inquiry-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="inquiry-name">Customer Name <span class="required">*</span></label>
+                  <input type="text" id="inquiry-name" class="form-control" placeholder="e.g. Sarah Connor" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="inquiry-email">Email Address <span class="required">*</span></label>
+                  <input type="email" id="inquiry-email" class="form-control" placeholder="e.g. sarah@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="inquiry-type-select">Inquiry Category (Client Hint)</label>
+                  <select id="inquiry-type-select" class="form-control">
+                    <option value="sales">Sales & Demo Request</option>
+                    <option value="support">Technical Support</option>
+                    <option value="general">General Business Inquiry</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="inquiry-product-select">Product of Interest</label>
+                  <select id="inquiry-product-select" class="form-control">
+                    <option value="AI Voice Agent">AI Voice Agent</option>
+                    <option value="AI Chatbot">AI Chatbot</option>
+                    <option value="Customer Support Automation">Customer Support Automation</option>
+                    <option value="AI Sales Automation">AI Sales Automation</option>
+                    <option value="Business Process Automation">Business Process Automation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inquiry-message">Inquiry Details / Message <span class="required">*</span></label>
+                <textarea id="inquiry-message" class="form-control" placeholder="Describe your question, purchase interest, or technical issue..." required></textarea>
+                <div class="form-help">OpenRouter gpt-4o-mini will classify intent, priority, and human escalation requirement.</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="demo-submit-btn" style="width: 100%;">
+                <span id="demo-submit-spinner" style="display: none;">
+                  <span class="status-dot status-dot-active" style="display:inline-block; margin-right: 6px;"></span>
+                </span>
+                <span id="demo-submit-text">Submit Inquiry to Live Backend</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column: Live Submission Result & Pipeline Tracker -->
+          <div class="demo-card result-panel">
+            <div class="demo-card-header">
+              <h3 class="demo-card-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                Verified Backend Response
+              </h3>
+              <p class="demo-card-subtitle">Live inspection of returned classification, priority, and pipeline dispatch.</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="demo-empty-state" style="text-align: center; padding: 3rem 1rem;">
+              <div style="width: 56px; height: 56px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--color-text-light);">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 14 14"></polyline>
+                </svg>
+              </div>
+              <h4 style="font-size: 1.1rem; color: var(--color-primary); margin-bottom: 0.5rem;">Awaiting Inquiry Submission</h4>
+              <p style="font-size: 0.875rem; color: var(--color-text-muted); max-width: 320px; margin: 0 auto;">
+                Select a test scenario on the left or enter a custom message, then click submit to inspect the real-time AI classification.
+              </p>
+            </div>
+
+            <!-- Results View (Hidden Initially) -->
+            <div id="demo-results-container" style="display: none;">
+              <!-- Status Banner -->
+              <div id="result-status-banner" class="status-banner state-idle"></div>
+
+              <!-- Classification Grid -->
+              <div class="classification-grid" style="margin-top: 1rem;">
+                <div class="classification-metric">
+                  <div class="metric-label">Detected Inquiry Type</div>
+                  <div class="metric-value">
+                    <span id="result-type-badge" class="badge badge-primary">—</span>
+                  </div>
+                </div>
+
+                <div class="classification-metric">
+                  <div class="metric-label">Assigned Priority</div>
+                  <div class="metric-value">
+                    <span id="result-priority-badge" class="badge badge-neutral">—</span>
+                  </div>
+                </div>
+
+                <div class="classification-metric">
+                  <div class="metric-label">Customer Intent</div>
+                  <div class="metric-value" id="result-intent-value" style="font-size: 0.95rem;">—</div>
+                </div>
+
+                <div class="classification-metric">
+                  <div class="metric-label">Product Detected</div>
+                  <div class="metric-value" id="result-product-value" style="font-size: 0.95rem;">—</div>
+                </div>
+              </div>
+
+              <!-- Escalation & Webhook Badges -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                <div class="classification-metric">
+                  <div class="metric-label">Human Escalation</div>
+                  <div style="margin-top: 0.25rem;">
+                    <span id="result-human-badge" class="badge badge-neutral">—</span>
+                  </div>
+                </div>
+
+                <div class="classification-metric">
+                  <div class="metric-label">n8n Webhook Dispatch</div>
+                  <div style="margin-top: 0.25rem;">
+                    <span id="result-webhook-badge" class="badge badge-neutral">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Background Pipeline Stepper -->
+              <div class="pipeline-card" style="margin-top: 1rem;">
+                <div class="pipeline-header">
+                  <span>Automation Workflow Status</span>
+                  <span id="result-ref-id" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent);">#—</span>
+                </div>
+                <div class="pipeline-steps" id="pipeline-steps-container"></div>
+              </div>
+
+              <!-- Raw JSON Inspector Accordion -->
+              <details style="margin-top: 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;">
+                <summary style="padding: 0.75rem 1rem; background: var(--color-bg-light); cursor: pointer; font-size: 0.8125rem; font-weight: 600; color: var(--color-primary); display: flex; align-items: center; justify-content: space-between;">
+                  <span>Raw API Response Inspector (HTTP Payload)</span>
+                  <span style="font-size: 0.75rem; color: var(--color-text-light);">Click to toggle</span>
+                </summary>
+                <pre class="json-inspector"><code id="result-json-code">{}</code></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. RAG Company Knowledge Explorer Section
+         ========================================================================== -->
+    <section class="section" id="rag" style="background-color: #f8fafc; border-bottom: 1px solid var(--color-border);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">
+            <span class="badge badge-primary">RAG Technology</span>
+          </div>
+          <h2 class="section-title">Query Our Grounded Knowledge Base</h2>
+          <p class="section-description">
+            Experience our <code>POST /ask</code> RAG pipeline. Questions are embedded via <code>text-embedding-3-small</code>, matched against Supabase vector chunks, and answered strictly from verified company documents.
+          </p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto; background: #ffffff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);">
+          <!-- Sample RAG Prompts -->
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-rag-q1">"How much does the AI Voice Agent cost?"</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-rag-q2">"What features are included in the AI Chatbot?"</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-rag-q3">"How does your support escalation work?"</button>
+          </div>
+
+          <form id="rag-query-form" style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+            <input type="text" id="rag-question-input" class="form-control" placeholder="Ask any question about AI Solutions Hub products, pricing, or procedures..." required>
+            <button type="submit" class="btn btn-primary" id="rag-submit-btn">
+              Ask Knowledge Base
+            </button>
+          </form>
+
+          <div id="rag-loading-state" style="display: none; text-align: center; padding: 1.5rem;">
+            <span class="status-dot status-dot-active" style="margin-right: 8px;"></span>
+            <span style="font-size: 0.9rem; color: var(--color-text-muted);">Generating query embedding & searching Supabase vector store...</span>
+          </div>
+
+          <div id="rag-answer-box" style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="font-size: 0.75rem; font-weight: 700; color: #166534; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+              Verified AI Grounded Answer
+            </div>
+            <div id="rag-answer-text" style="font-size: 0.95rem; color: #14532d; line-height: 1.6; margin-bottom: 1rem;"></div>
+
+            <details style="border-top: 1px solid rgba(22, 101, 52, 0.2); padding-top: 0.75rem;">
+              <summary style="font-size: 0.75rem; font-weight: 600; color: #166534; cursor: pointer;">
+                Retrieved Knowledge Base Chunks (Context Sources)
+              </summary>
+              <ul id="rag-sources-list" style="margin-top: 0.5rem; padding-left: 1.25rem;"></ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. How It Works Section (Visual Workflow)
+         ========================================================================== -->
+    <section class="section workflow-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">
+            <span class="badge badge-primary">System Architecture</span>
+          </div>
+          <h2 class="section-title">How The Autonomous Workflow Functions</h2>
+          <p class="section-description">
+            A comprehensive overview of our event-driven architecture connecting intake, classification, database persistence, and multi-channel execution.
+          </p>
+        </div>
+
+        <div class="workflow-flowchart">
+          <!-- Step 1 -->
+          <div class="workflow-node">
+            <div class="workflow-node-number">1</div>
+            <div class="workflow-node-content">
+              <h4 class="workflow-node-title">Customer Inquiry Ingestion</h4>
+              <p class="workflow-node-desc">
+                Inquiries arrive via web forms, phone voice agents, or chat interfaces and are delivered to the FastAPI backend with customer metadata.
+              </p>
+            </div>
+          </div>
+          <div class="workflow-connector">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="workflow-node">
+            <div class="workflow-node-number">2</div>
+            <div class="workflow-node-content">
+              <h4 class="workflow-node-title">FastAPI AI Classification (OpenRouter)</h4>
+              <p class="workflow-node-desc">
+                GPT-4o-mini performs rapid classification into <strong>sales, support, or general</strong>, assigns priority (High / Medium / Low), extracts intent, and identifies product interest.
+              </p>
+            </div>
+          </div>
+          <div class="workflow-connector">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="workflow-node">
+            <div class="workflow-node-number">3</div>
+            <div class="workflow-node-content">
+              <h4 class="workflow-node-title">Supabase Database Persistence</h4>
+              <p class="workflow-node-desc">
+                The structured record is securely written to the <code>customer_inquiries</code> table with a generated reference ID, status <code>received</code>, and timestamp.
+              </p>
+            </div>
+          </div>
+          <div class="workflow-connector">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="workflow-node">
+            <div class="workflow-node-number">4</div>
+            <div class="workflow-node-content">
+              <h4 class="workflow-node-title">n8n Workflow Automation Trigger</h4>
+              <p class="workflow-node-desc">
+                FastAPI dispatches an asynchronous HTTP POST webhook to n8n containing the complete Supabase record, orchestrating downstream actions without blocking the API.
+              </p>
+            </div>
+          </div>
+          <div class="workflow-connector">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="workflow-node">
+            <div class="workflow-node-number">5</div>
+            <div class="workflow-node-content">
+              <h4 class="workflow-node-title">Monday.com CRM & Ticket Creation</h4>
+              <p class="workflow-node-desc">
+                n8n dynamically routes the payload: sales leads create CRM opportunities on Monday.com sales boards; support requests create prioritized engineering tickets.
+              </p>
+            </div>
+          </div>
+          <div class="workflow-connector">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="workflow-node">
+            <div class="workflow-node-number">6</div>
+            <div class="workflow-node-content">
+              <h4 class="workflow-node-title">RAG AI Response Generation</h4>
+              <p class="workflow-node-desc">
+                Relevant company knowledge is retrieved via vector similarity search on Supabase (pgvector), generating grounded, factually accurate customer replies.
+              </p>
+            </div>
+          </div>
+          <div class="workflow-connector">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+          </div>
+
+          <!-- Step 7 -->
+          <div class="workflow-node">
+            <div class="workflow-node-number">7</div>
+            <div class="workflow-node-content">
+              <h4 class="workflow-node-title">Automated Gmail Customer Response</h4>
+              <p class="workflow-node-desc">
+                The verified AI response and reference confirmation are automatically emailed to the customer, closing the autonomous loop in seconds.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Human Escalation Notice -->
+        <div class="escalation-box" style="max-width: 900px; margin: 2rem auto 0;">
+          <div class="escalation-box-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="escalation-box-title">Critical Human Escalation Protocol</div>
+            <div class="escalation-box-desc">
+              Whenever an inquiry is tagged as high-priority or <code>requires_human: true</code> (e.g. system outages, service failures, or high-value sales negotiations), n8n bypasses automated replies and instantly triggers direct alerts to our on-call engineering or executive sales teams.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. Contact & Book a Demo Section
+         ========================================================================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Left Column: Information -->
+          <div>
+            <div class="section-tag">
+              <span class="badge badge-primary">Personalized Demonstration</span>
+            </div>
+            <h2 class="contact-info-title">Ready To Automate Your Sales & Operations?</h2>
+            <p class="contact-info-desc">
+              Book a live 1-on-1 walkthrough tailored to your existing CRM and tech stack. We'll show you how AI Solutions Hub can integrate with your workflows within days.
+            </p>
+
+            <ul class="contact-perks-list">
+              <li class="contact-perk-item">
+                <div class="contact-perk-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <div class="contact-perk-title">Live Architecture Review</div>
+                  <div class="contact-perk-desc">Discuss your current intake channels, Monday.com boards, and automation needs.</div>
+                </div>
+              </li>
+              <li class="contact-perk-item">
+                <div class="contact-perk-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <div class="contact-perk-title">Custom Voice & Chatbot Scoping</div>
+                  <div class="contact-perk-desc">Calculate ROI and time saved for your specific business volume.</div>
+                </div>
+              </li>
+              <li class="contact-perk-item">
+                <div class="contact-perk-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <div class="contact-perk-title">Zero Commitment Discovery</div>
+                  <div class="contact-perk-desc">Explore technical feasibility with no pressure or obligations.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Form -->
+          <div class="demo-card">
+            <h3 class="demo-card-title" style="margin-bottom: 1.5rem;">Request a Consultation</h3>
+            
+            <div id="contact-success-alert" style="display: none; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 1rem; color: #065f46; font-size: 0.875rem; margin-bottom: 1.25rem;"></div>
+
+            <form id="contact-demo-form">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Full Name <span class="required">*</span></label>
+                <input type="text" id="contact-name" class="form-control" placeholder="e.g. Jane Doe" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Business Email <span class="required">*</span></label>
+                <input type="email" id="contact-email" class="form-control" placeholder="e.g. jane@company.com" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-company">Company Name</label>
+                <input type="text" id="contact-company" class="form-control" placeholder="e.g. Acme Corporation">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-notes">Project Requirements / Notes</label>
+                <textarea id="contact-notes" class="form-control" style="min-height: 80px;" placeholder="Tell us about your team size, expected call/chat volume, and key objectives..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Request Personalized Demo
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         8. Trust & Tech Stack Section
+         ========================================================================== -->
+    <section class="section" style="background-color: #f8fafc; border-top: 1px solid var(--color-border); padding: 4rem 0;">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">
+            Enterprise-Grade Technology Stack
+          </h3>
+          <p style="font-size: 0.875rem; color: var(--color-text-muted);">
+            Engineered with modern, reliable, and scalable infrastructure.
+          </p>
+        </div>
+
+        <div class="tech-stack-grid">
+          <div class="tech-card">
+            <div style="font-size: 1.5rem;">⚡</div>
+            <div class="tech-card-name">FastAPI</div>
+            <div class="tech-card-role">High-performance Python backend</div>
+          </div>
+          <div class="tech-card">
+            <div style="font-size: 1.5rem;">🧠</div>
+            <div class="tech-card-name">OpenRouter</div>
+            <div class="tech-card-role">gpt-4o-mini & embeddings</div>
+          </div>
+          <div class="tech-card">
+            <div style="font-size: 1.5rem;">⚡</div>
+            <div class="tech-card-name">Supabase</div>
+            <div class="tech-card-role">PostgreSQL & pgvector RAG</div>
+          </div>
+          <div class="tech-card">
+            <div style="font-size: 1.5rem;">🔄</div>
+            <div class="tech-card-name">n8n Automation</div>
+            <div class="tech-card-role">Event-driven orchestration</div>
+          </div>
+          <div class="tech-card">
+            <div style="font-size: 1.5rem;">📋</div>
+            <div class="tech-card-name">Monday.com</div>
+            <div class="tech-card-role">CRM & Support Ticket Ops</div>
+          </div>
+          <div class="tech-card">
+            <div style="font-size: 1.5rem;">✉️</div>
+            <div class="tech-card-name">Gmail API</div>
+            <div class="tech-card-role">Automated Customer Alerts</div>
+          </div>
+        </div>
+
+        <!-- Professional Disclaimer -->
+        <div class="disclaimer-card">
+          <strong>Interactive Demonstration Environment:</strong>
+          This portal connects to live FastAPI and n8n backend instances for technical demonstration and portfolio evaluation. Real API classifications, Supabase database transactions, and n8n webhook triggers are executed without fabricated mock responses.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       9. Site Footer
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">AI Solutions Hub</div>
+          <p class="footer-brand-desc">
+            Empowering businesses with intelligent, autonomous AI sales agents, customer support triage, and seamless workflow automation.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Solutions</div>
+          <ul class="footer-links">
+            <li><a href="#solutions" class="footer-link">AI Voice Agents</a></li>
+            <li><a href="#solutions" class="footer-link">AI Chatbots</a></li>
+            <li><a href="#solutions" class="footer-link">Support Automation</a></li>
+            <li><a href="#solutions" class="footer-link">Sales Automation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Architecture</div>
+          <ul class="footer-links">
+            <li><a href="#how-it-works" class="footer-link">System Flow</a></li>
+            <li><a href="#rag" class="footer-link">RAG Knowledge Base</a></li>
+            <li><a href="#demo" class="footer-link">Live API Inspector</a></li>
+            <li><a href="#contact" class="footer-link">Escalation Protocol</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#contact" class="footer-link">Book a Demo</a></li>
+            <li><a href="#demo" class="footer-link">Interactive Sandbox</a></li>
+            <li><a href="/dashboard" class="footer-link">Admin Analytics</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 AI Solutions Hub. All rights reserved.</div>
+        <div style="color: #64748b;">Built with FastAPI, OpenRouter, Supabase, n8n, Monday.com & Gmail.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Helper for Solution Card Prompt Prefill -->
+  <script>
+    function prefillSolutionPrompt(type) {
+      const nameInput = document.getElementById('inquiry-name');
+      const emailInput = document.getElementById('inquiry-email');
+      const typeSelect = document.getElementById('inquiry-type-select');
+      const productSelect = document.getElementById('inquiry-product-select');
+      const messageInput = document.getElementById('inquiry-message');
+
+      if (type === 'voice') {
+        nameInput.value = 'Marcus Vance';
+        emailInput.value = 'marcus@vancegroup.com';
+        typeSelect.value = 'sales';
+        productSelect.value = 'AI Voice Agent';
+        messageInput.value = 'I want to deploy your AI Voice Agent for our inbound sales line. Can we schedule a demo to review integration requirements?';
+      } else if (type === 'chatbot') {
+        nameInput.value = 'Elena Rostova';
+        emailInput.value = 'elena@ecomstore.io';
+        typeSelect.value = 'sales';
+        productSelect.value = 'AI Chatbot';
+        messageInput.value = 'We need the AI Chatbot to handle product FAQs and lead capture on our e-commerce website. Starting at $100/mo seems great.';
+      } else if (type === 'support') {
+        nameInput.value = 'James Wilson';
+        emailInput.value = 'jwilson@logistics.com';
+        typeSelect.value = 'support';
+        productSelect.value = 'Customer Support Automation';
+        messageInput.value = 'Our support tickets are taking too long to route. How does your automated customer support priority system work?';
+      } else if (type === 'sales') {
+        nameInput.value = 'Rachel Zane';
+        emailInput.value = 'rzane@legaltech.org';
+        typeSelect.value = 'sales';
+        productSelect.value = 'AI Sales Automation';
+        messageInput.value = 'We are interested in AI Sales Automation connected with Monday.com CRM for our sales pipeline.';
+      }
+    }
+  </script>
+
+  <!-- Application Scripts -->
+  <script src="/static/js/config.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/demo.js"></script>
+  <script src="/static/js/rag.js"></script>
+  <script src="/static/js/app.js"></script>
+
+  <!-- Fallback script loader for standalone file:// opening -->
+  <script>
+    if (window.location.protocol === 'file:') {
+      ['js/config.js', 'js/api.js', 'js/demo.js', 'js/rag.js', 'js/app.js'].forEach(src => {
+        const script = document.createElement('script');
+        script.src = src;
+        document.body.appendChild(script);
+      });
+    }
+  </script>
+</body>
+</html>

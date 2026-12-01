@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard - AI Solutions Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+
+  <!-- Chart.js v4 for interactive analytics visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">AI</div>
+        <span>AI Solutions Hub</span>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <div class="sidebar-section-label">Analytics</div>
+        <button type="button" class="sidebar-link active" data-target="top">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Dashboard
+        </button>
+        <button type="button" class="sidebar-link" data-target="section-urgent-alerts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Urgent Alerts
+        </button>
+        <button type="button" class="sidebar-link" data-target="section-trends">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          Sales &amp; Trends
+        </button>
+        <button type="button" class="sidebar-link" data-target="section-distribution">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+          </svg>
+          Support &amp; Priority
+        </button>
+        <button type="button" class="sidebar-link" data-target="section-demos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Demo Requests
+        </button>
+
+        <div class="sidebar-section-label">Platform</div>
+        <a href="/#rag" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Knowledge Base
+        </a>
+        <a href="/" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Public Demo Portal
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link" id="btn-admin-logout" style="display: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Lock Dashboard
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" id="top">
+      <!-- Top Bar -->
+      <div class="admin-topbar">
+        <div class="admin-title-group">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button type="button" class="mobile-sidebar-btn" id="mobile-sidebar-toggle" aria-label="Toggle Menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <h1>Analytics Dashboard</h1>
+          </div>
+          <p>Monitor your sales performance and customer support activity.</p>
+        </div>
+
+        <div class="admin-controls" id="dashboard-controls" style="display: none;">
+          <span class="tz-pill">PKT &middot; Asia/Karachi</span>
+
+          <select id="date-range-select" class="control-select" aria-label="Date Range">
+            <option value="today">Today</option>
+            <option value="7d" selected>Last 7 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="this_month">This month</option>
+            <option value="this_year">This year</option>
+            <option value="custom">Custom date range</option>
+          </select>
+
+          <div class="custom-date-group" id="custom-date-group">
+            <input type="date" id="custom-start-date" class="control-date" aria-label="Start Date">
+            <span style="color: var(--color-text-light); font-size: 0.85rem;">to</span>
+            <input type="date" id="custom-end-date" class="control-date" aria-label="End Date">
+            <button type="button" id="btn-apply-custom" class="btn btn-secondary btn-sm">Apply</button>
+          </div>
+
+          <button type="button" id="btn-refresh-dashboard" class="btn btn-primary btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Auth Gate -->
+      <section id="auth-gate-section" class="auth-gate" style="display: none;">
+        <h2>Administrator Sign In</h2>
+        <p>
+          Analytics endpoints are restricted. Enter the <code>ADMIN_API_KEY</code> configured in your project's <code>.env</code> file to view live Supabase metrics.
+        </p>
+        <div style="margin-bottom: 1rem; padding: 0.75rem 0.9rem; border-radius: 6px; background: #f8fafc; border: 1px solid var(--color-border); font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.5;">
+          <strong>First-time setup:</strong> Add <code>ADMIN_API_KEY=your-secret-password</code> to <code>.env</code>, restart the FastAPI server, and enter that same value below.
+        </div>
+        <div id="auth-error-msg" style="display:none; margin-bottom: 1rem; padding: 0.75rem; border-radius: 6px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 0.85rem;"></div>
+        <form id="admin-auth-form">
+          <div class="form-group">
+            <label class="form-label" for="admin-key-input">Admin API Key</label>
+            <input type="password" id="admin-key-input" class="form-control" placeholder="Enter your ADMIN_API_KEY..." required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Analytics Dashboard</button>
+        </form>
+      </section>
+
+      <!-- Error State -->
+      <div id="dashboard-error-state" class="state-panel error" style="display: none;">
+        <h3 style="margin-bottom: 0.4rem;">Unable to Load Analytics</h3>
+        <p id="dashboard-error-text" style="font-size: 0.9rem; margin-bottom: 1rem;"></p>
+        <button type="button" id="btn-retry-load" class="btn btn-primary btn-sm">Retry</button>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div id="dashboard-content" style="display: none;">
+        <!-- Empty Data Notice -->
+        <div id="dashboard-empty-banner" class="state-panel" style="display: none; padding: 1.5rem;">
+          <h3 style="font-size: 1.05rem; color: var(--color-primary); margin-bottom: 0.25rem;">No Inquiries Recorded in This Date Range</h3>
+          <p style="font-size: 0.875rem; color: var(--color-text-muted);">Try selecting a wider preset such as <strong>Last 30 days</strong> or <strong>This year</strong>.</p>
+        </div>
+
+        <!-- Row 1: 4 Primary KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Total Inquiries</span>
+              <span class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-total-inquiries">—</div>
+            <div class="kpi-meta" id="kpi-total-meta">Loading...</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Sales Leads</span>
+              <span class="kpi-icon icon-success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-sales-leads">—</div>
+            <div class="kpi-meta" id="kpi-sales-meta">Loading...</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Support Tickets</span>
+              <span class="kpi-icon icon-warning">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-support-tickets">—</div>
+            <div class="kpi-meta" id="kpi-support-meta">Loading...</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Demo Requests</span>
+              <span class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-demo-requests">—</div>
+            <div class="kpi-meta" id="kpi-demo-meta">Loading...</div>
+          </div>
+        </div>
+
+        <!-- Row 2: 4 Secondary KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Conversion Rate</span>
+              <span class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-conversion-rate">—</div>
+            <div class="kpi-meta" id="kpi-conversion-meta">Loading...</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Urgent Support Cases</span>
+              <span class="kpi-icon icon-danger">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-urgent-support">—</div>
+            <div class="kpi-meta" id="kpi-urgent-meta">High-priority support tickets</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Normal Support Cases</span>
+              <span class="kpi-icon icon-success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-normal-support">—</div>
+            <div class="kpi-meta" id="kpi-normal-meta">Medium &amp; low priority tickets</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Open Tickets</span>
+              <span class="kpi-icon icon-warning">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-open-tickets">—</div>
+            <div class="kpi-meta" id="kpi-open-meta">Awaiting resolution</div>
+          </div>
+        </div>
+
+        <!-- Urgent Support Alerts (Retell Web Call) -->
+        <section class="chart-card urgent-alerts-section" id="section-urgent-alerts">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title" style="display:flex; align-items:center; gap:0.5rem;">
+                <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#ef4444;"></span>
+                URGENT SUPPORT ALERTS
+              </h2>
+              <p class="chart-card-subtitle">HIGH &amp; CRITICAL support tickets with on-demand browser Retell AI voice briefing</p>
+            </div>
+            <span id="urgent-alerts-count-badge" class="badge badge-danger">0 Alerts</span>
+          </div>
+
+          <div id="urgent-alerts-error" class="alert-error-banner" style="display:none;"></div>
+          <div id="urgent-alerts-list" class="urgent-alerts-list">
+            <div style="text-align:center; padding:1.5rem; color:var(--color-text-light); font-size:0.9rem;">Loading urgent support alerts...</div>
+          </div>
+        </section>
+
+        <!-- Row 3: Inquiry Trends (Daily / Weekly / Monthly) -->
+        <section class="chart-card" id="section-trends">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title">Inquiry Volume Trends</h2>
+              <p class="chart-card-subtitle">Unique sales and support inquiries grouped in Asia/Karachi (PKT) time</p>
+            </div>
+            <div class="granularity-tabs" role="tablist" aria-label="Trend Granularity">
+              <button type="button" class="granularity-tab active" data-granularity="daily">Daily</button>
+              <button type="button" class="granularity-tab" data-granularity="weekly">Weekly</button>
+              <button type="button" class="granularity-tab" data-granularity="monthly">Monthly</button>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap tall">
+            <canvas id="trends-chart"></canvas>
+          </div>
+        </section>
+
+        <!-- Row 4: Distributions -->
+        <section class="charts-two-col" id="section-distribution">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h2 class="chart-card-title">Sales vs Support Distribution</h2>
+                <p class="chart-card-subtitle">Breakdown of unique classified inquiries</p>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="type-dist-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h2 class="chart-card-title">Support Priority Distribution</h2>
+                <p class="chart-card-subtitle">Urgent (high) vs normal (medium/low) support tickets</p>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="priority-dist-chart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 5: Demo Request Analytics -->
+        <section class="chart-card" id="section-demos">
+          <div class="chart-card-header">
+            <div>
+              <h2 class="chart-card-title">Demo Request Analytics</h2>
+              <p class="chart-card-subtitle" id="demo-analytics-note">Status &amp; product demand for requested product demos</p>
+            </div>
+          </div>
+          <div class="demo-analytics-grid">
+            <div class="chart-canvas-wrap" style="height: 250px;">
+              <canvas id="demo-requests-chart"></canvas>
+            </div>
+            <div>
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Metric / Product</th>
+                    <th>Count</th>
+                  </tr>
+                </thead>
+                <tbody id="demo-breakdown-tbody">
+                  <tr><td colspan="2" style="text-align:center; color:var(--color-text-light);">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/config.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

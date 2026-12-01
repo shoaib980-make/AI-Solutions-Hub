@@ -1,0 +1,10 @@
+TEST 1: SALES INQUIRY
+
+I want to buy your AI Voice Agent.
+Can I book a demo?
+
+
+TEST 2: TECHNICAL SUPPORT
+
+Your chatbot is not responding.
+I need technical support.
